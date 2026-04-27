@@ -1,0 +1,408 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-100 min-h-screen font-sans text-slate-800;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  }
+  html.dark body {
+    @apply bg-slate-900 text-slate-200;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Animation Delays */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Smooth theme transition on key elements */
+body,
+nav,
+aside,
+main,
+header {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+.custom-scrollbar::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* ============================================================
+   DARK MODE — COMPREHENSIVE OVERRIDES
+   Uses CSS specificity to remap Tailwind utility classes in dark mode.
+   This avoids having to add dark: variants to every JSX element.
+   ============================================================ */
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* ------- Backgrounds: White → Slate-800 ------- */
+html.dark .bg-white {
+  background-color: #1e293b;
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(30, 41, 59, 0.9);
+}
+
+/* ------- Backgrounds: Gray/Slate 50 → Slate-900 ------- */
+html.dark .bg-gray-50,
+html.dark .bg-slate-50 {
+  background-color: #0f172a;
+}
+
+html.dark .bg-gray-50\/50 {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+html.dark .bg-slate-100 {
+  background-color: #0f172a;
+}
+
+/* ------- Backgrounds: Gray 100/200 → Slate-700/600 ------- */
+html.dark .bg-gray-100 {
+  background-color: #334155;
+}
+
+html.dark .bg-gray-200,
+html.dark .bg-slate-200 {
+  background-color: #475569;
+}
+
+/* ------- Accent Backgrounds: *-50 → Subtle dark tints ------- */
+html.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.12);
+}
+
+html.dark .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+
+html.dark .bg-yellow-50 {
+  background-color: rgba(234, 179, 8, 0.12);
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.12);
+}
+
+html.dark .bg-orange-50 {
+  background-color: rgba(249, 115, 22, 0.12);
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.12);
+}
+
+/* ------- Accent Backgrounds: *-100 → Darker tints ------- */
+html.dark .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+html.dark .bg-green-100 {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+html.dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+html.dark .bg-yellow-100 {
+  background-color: rgba(234, 179, 8, 0.2);
+}
+
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.2);
+}
+
+html.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+html.dark .bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.2);
+}
+
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+html.dark .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.2);
+}
+
+/* ------- Text: Gray/Slate → Lighter shades ------- */
+html.dark .text-gray-900,
+html.dark .text-slate-900 {
+  color: #f1f5f9;
+}
+
+html.dark .text-gray-800,
+html.dark .text-slate-800 {
+  color: #e2e8f0;
+}
+
+html.dark .text-gray-700,
+html.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-gray-600,
+html.dark .text-slate-600 {
+  color: #94a3b8;
+}
+
+html.dark .text-gray-500,
+html.dark .text-slate-500 {
+  color: #64748b;
+}
+
+html.dark .text-gray-400,
+html.dark .text-slate-400 {
+  color: #64748b;
+}
+
+/* ------- Badge/Pill Text: Darker accent → Lighter accent ------- */
+html.dark .text-green-800 {
+  color: #34d399;
+}
+
+html.dark .text-green-700 {
+  color: #34d399;
+}
+
+html.dark .text-red-800 {
+  color: #f87171;
+}
+
+html.dark .text-red-700 {
+  color: #f87171;
+}
+
+html.dark .text-amber-800 {
+  color: #fbbf24;
+}
+
+html.dark .text-amber-700 {
+  color: #fbbf24;
+}
+
+html.dark .text-yellow-800 {
+  color: #fbbf24;
+}
+
+html.dark .text-yellow-700 {
+  color: #fbbf24;
+}
+
+html.dark .text-blue-800 {
+  color: #60a5fa;
+}
+
+html.dark .text-indigo-800 {
+  color: #818cf8;
+}
+
+html.dark .text-indigo-700 {
+  color: #818cf8;
+}
+
+html.dark .text-purple-700 {
+  color: #a78bfa;
+}
+
+html.dark .text-emerald-800 {
+  color: #34d399;
+}
+
+html.dark .text-orange-800 {
+  color: #fb923c;
+}
+
+/* ------- Borders ------- */
+html.dark .border-gray-200,
+html.dark .border-slate-200 {
+  border-color: #334155;
+}
+
+html.dark .border-gray-100,
+html.dark .border-slate-100 {
+  border-color: #1e293b;
+}
+
+html.dark .border-gray-300 {
+  border-color: #475569;
+}
+
+/* Accent borders */
+html.dark .border-green-100 {
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+html.dark .border-blue-100 {
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+html.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+html.dark .border-indigo-200 {
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+/* ------- Dividers ------- */
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-50 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155;
+}
+
+/* ------- Form Inputs, Selects, Textareas ------- */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  background-color: #1e293b;
+}
+
+html.dark input::placeholder,
+html.dark select::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* ------- Hover states ------- */
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #334155;
+}
+
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #475569;
+}
+
+html.dark .hover\:bg-indigo-50:hover {
+  background-color: rgba(99, 102, 241, 0.15);
+}
+
+html.dark .hover\:bg-green-50:hover {
+  background-color: rgba(16, 185, 129, 0.15);
+}
+
+html.dark .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+/* ------- Shadows: more subtle in dark mode ------- */
+html.dark .shadow-sm,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-xl,
+html.dark .shadow-2xl {
+  --tw-shadow-color: rgba(0, 0, 0, 0.4);
+  --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+}
+
+/* ------- Ring/Focus ------- */
+html.dark .ring-1.ring-indigo-200 {
+  --tw-ring-color: rgba(99, 102, 241, 0.3);
+}
+
+html.dark .ring-1.ring-indigo-600 {
+  --tw-ring-color: rgba(99, 102, 241, 0.5);
+}
+
+/* ------- Recharts Tooltip (dark bg) ------- */
+html.dark .recharts-default-tooltip {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .recharts-tooltip-label {
+  color: #f1f5f9 !important;
+}
+
+html.dark .recharts-cartesian-grid line {
+  stroke: #334155;
+}
+
+html.dark .recharts-text {
+  fill: #94a3b8;
+}
+
+/* ------- Modal Overlay ------- */
+html.dark .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.7);
+}
