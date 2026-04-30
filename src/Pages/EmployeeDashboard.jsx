@@ -5,7 +5,7 @@ import { Users, UserCircle, PieChart, ShoppingCart, Wallet, ClipboardList } from
 import toast from 'react-hot-toast';
 import SettingsPage from './Settings';
 import Skeleton from 'react-loading-skeleton';
-import { StatsSkeleton, TableSkeleton } from '../components/LoadingSkeleton';
+import { StatsSkeleton } from '../components/LoadingSkeleton';
 
 function EmployeeDashboard() {
     const { employees, products, recordSale, getEmployeeSales, sales, requestWithdrawal, withdrawalRequests, refreshData, loading } = useEmployees();

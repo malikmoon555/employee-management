@@ -1,5 +1,4 @@
 import React from 'react';
-import { Hexagon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const Logo = ({ className = '', showText = true }) => {

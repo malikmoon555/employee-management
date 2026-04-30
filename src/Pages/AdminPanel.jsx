@@ -5,12 +5,12 @@ import { useEmployees } from '../context/EmployeeContext';
 import CommissionReport from './CommissionReport';
 import SettingsPage from './Settings';
 import {
-  PieChart, Users, Package, Wallet, TrendingUp, AlertTriangle,
-  Coins, Landmark, Trophy, ShoppingCart, Bell, CheckCircle,
-  Search, CalendarDays, CalendarSync, Award, Pencil, Trash2, UserCheck
+  PieChart, Users, Package, Wallet, TrendingUp,
+  Coins, Landmark, Trophy,
+  Search, Pencil, Trash2
 } from 'lucide-react';
 import { BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { StatsSkeleton, TableSkeleton } from '../components/LoadingSkeleton';
+import { StatsSkeleton } from '../components/LoadingSkeleton';
 import Skeleton from 'react-loading-skeleton';
 
 function AdminPanel() {
